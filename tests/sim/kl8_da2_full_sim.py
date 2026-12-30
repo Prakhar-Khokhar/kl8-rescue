@@ -225,7 +225,8 @@ def main():
                 nm = sim.r32(p + 8)
                 h = sim.r32(p + 0x10)
                 s = sim.mem(nm, 60).split(b"\x00")[0] if nm else b""
-                print(f"   entry {p:08x} next={nxt:08x} cat={sim.mem(cat,8).split(b'\\x00')[0] if cat else b''} name={s} handler={h:08x}")
+                cat_s = sim.mem(cat, 8).split(b"\x00")[0] if cat else b""
+                print(f"   entry {p:08x} next={nxt:08x} cat={cat_s} name={s} handler={h:08x}")
                 p = nxt
                 cnt += 1
             except UcError as e:
