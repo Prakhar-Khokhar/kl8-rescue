@@ -1,0 +1,50 @@
+name: Feature or docs request
+description: Suggest an improvement, new check, porting note or documentation fix
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What are you trying to do, and what is missing or confusing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior, CLI surface or docs change you would like.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - TUI
+        - Unlock chain / session
+        - Flash planner / precheck
+        - Verify / dump / expdb
+        - Checks (vbmeta / preloader)
+        - Asset handling
+        - Porting / another MT6835 build
+        - Docs / packaging / CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Optional references, device/firmware details, or why existing safety gates should stay unchanged.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This request does not weaken efuse/seccfg exclusion, preloader, vbmeta, asset-hash or bounds checks.
+          required: true
+        - label: I did not include vendor binaries, firmware images, auth blobs or personal data.
+          required: true

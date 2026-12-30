@@ -1,0 +1,85 @@
+name: Bug report
+description: Report a reproducible bug in the CLI, TUI, checks, planner or docs
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve KL8 Rescue. Do **not** attach vendor
+        binaries, stock firmware, full dumps, auth blobs, raw logs with local
+        paths, IMEI or serial numbers.
+  - type: input
+    id: version
+    attributes:
+      label: kl8rescue version
+      description: Output of `python -m kl8rescue --version`
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - TUI
+        - Unlock chain / session
+        - Flash planner / precheck
+        - Verify / dump / expdb
+        - Checks (vbmeta / preloader)
+        - Asset handling
+        - Docs / packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command and steps to reproduce
+      description: Include flags, preset/partition names and whether assets/firmware were configured.
+      placeholder: |
+        1. python -m kl8rescue ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Paste only the relevant redacted lines. Remove paths, serial numbers and identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Optional. Offline `preflight`/`selftest` results, hardware revision, firmware package identifier.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Data hygiene
+      options:
+        - label: I removed local paths, usernames, serial numbers, IMEI and account identifiers from logs and screenshots.
+          required: true
+        - label: I did not attach vendor binaries, firmware images, auth blobs or full dumps.
+          required: true
+        - label: This is not a safety-gate bypass (those go through SECURITY.md / private reporting).
+          required: true

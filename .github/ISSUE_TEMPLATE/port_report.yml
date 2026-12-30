@@ -1,0 +1,68 @@
+name: Port report (another MT6835 build)
+description: Share progress or ask for help porting KL8 Rescue to another MT6835 device
+title: "[port]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read `docs/PORTING.md` and `SECURITY.md` first. Share hashes,
+        synthetic fixtures and simulator output rather than vendor binaries or
+        full firmware dumps. Do not post IMEI, serial numbers or local paths.
+  - type: input
+    id: device
+    attributes:
+      label: Device and build
+      placeholder: "e.g. Tecno XXX (MT6835), build number"
+    validations:
+      required: true
+  - type: input
+    id: soc
+    attributes:
+      label: SoC / storage
+      placeholder: "MT6835 / UFS (or other)"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Furthest stage reached
+      options:
+        - Firmware/scatter parse and offline checks
+        - Asset hashes collected and pinned
+        - BROM handshake / auth
+        - DA1 init
+        - DA2 boot
+        - DA2 exploit (offline Unicorn proof)
+        - Block-A handlers / probe
+        - Flash / verify on hardware
+        - Other / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: hashes
+    attributes:
+      label: Asset and firmware hashes (SHA-256 only)
+      description: List da1.bin, da2.bin, auth blob, preloader wrapper, stock vbmeta hashes. Do not attach the files.
+      placeholder: |
+        da1.bin:
+        da2.bin:
+        auth:
+        preloader:
+        vbmeta:
+  - type: textarea
+    id: details
+    attributes:
+      label: What works, what fails, and evidence
+      description: Redacted logs, simulator output, offset derivations, or the exact blocker.
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Data hygiene
+      options:
+        - label: I included hashes and redacted logs only, no vendor binaries, firmware files, full dumps or personal paths.
+          required: true
+        - label: I did not include IMEI, serial numbers or account identifiers.
+          required: true

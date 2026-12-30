@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Tooling and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# KL8 Rescue runtime data (logs, raw caches, dumps, saved config)
+work/
+.ci-work/
+*.log
+*.part
+*.raw
+*.dump
+
+# Stock firmware, dumps and local experiments
+firmware/
+firmware-*/
+stock-firmware/
+*.img
+
+# Vendor binaries are local-only (never commit or redistribute)
+kl8rescue/assets/da1.bin
+kl8rescue/assets/da2.bin
+kl8rescue/assets/v5_auth
+*.bin
+!tests/sim/*.bin

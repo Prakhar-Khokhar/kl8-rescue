@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kl8rescue"
+version = "1.0.0"
+description = "Recovery console (CLI + TUI) for the Tecno KL8 / MediaTek MT6835 (UFS)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "KL8 Rescue contributors" },
+]
+keywords = [
+    "tecno",
+    "kl8",
+    "mt6835",
+    "dimensity-6300",
+    "mediatek",
+    "brom",
+    "ufs",
+    "firmware-recovery",
+    "flashing",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Hardware",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "unicorn>=2.0",
+    "capstone>=5.0",
+]
+
+[project.scripts]
+kl8rescue = "kl8rescue.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Prakhar-Khokhar/kl8-rescue"
+Repository = "https://github.com/Prakhar-Khokhar/kl8-rescue"
+Issues = "https://github.com/Prakhar-Khokhar/kl8-rescue/issues"
+Changelog = "https://github.com/Prakhar-Khokhar/kl8-rescue/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["kl8rescue*"]
+
+[tool.setuptools.package-data]
+# Vendor binaries are intentionally absent from wheels/sdists.  Users supply
+# them through KL8RESCUE_ASSETS_DIR or a source checkout; see assets/README.md.
+kl8rescue = ["assets/README.md"]

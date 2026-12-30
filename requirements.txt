@@ -1,0 +1,2 @@
+# Runtime dependencies (standard library otherwise)
+pyserial>=3.5

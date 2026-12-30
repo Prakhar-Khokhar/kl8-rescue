@@ -1,0 +1,17 @@
+KL8 Rescue
+==========
+
+Copyright (c) 2026 KL8 Rescue contributors
+
+The source code and documentation in this repository are licensed under the
+MIT License; see LICENSE.
+
+This repository does not distribute vendor firmware binaries or firmware
+packages.  That includes, without limitation, da1.bin, da2.bin, v5_auth,
+preloaders, boot/recovery images, stock firmware archives, device dumps and
+auth blobs.  Obtain any such files from sources you are entitled to use; they
+remain subject to their respective owners' terms.
+
+Tecno, Transsion, MediaTek and other product names are trademarks of their
+respective owners.  This project is independent and is not affiliated with or
+endorsed by them.
